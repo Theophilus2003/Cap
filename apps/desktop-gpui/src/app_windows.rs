@@ -11769,7 +11769,9 @@ fn open_screenshot_editor_window(
             titlebar: Some(gpui::TitlebarOptions {
                 title: Some("Cap Screenshot Editor".into()),
                 appears_transparent: true,
-                traffic_light_position: None,
+                // Same 52px header as the video editor, so the same inset
+                // centres the buttons in it instead of macOS's default spot.
+                traffic_light_position: crate::editor_window::TRAFFIC_LIGHTS,
             }),
             // The header drags the window itself, so a double-click on one of
             // its controls never zooms it.
